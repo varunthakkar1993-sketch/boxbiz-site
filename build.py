@@ -135,9 +135,12 @@ def review_page(r):
     v = VERDICTS[r["verdict"]]
     works = "".join(f"<li>{e(x)}</li>" for x in r["works"])
     doesnt = "".join(f"<li>{e(x)}</li>" for x in r["doesnt"])
-    cols = f'<section class="col"><h2>What works</h2><ul>{works}</ul></section>'
+    cols = f'<section class="col"><h2>What works</h2><ul>{works}</ul></section>' if works else ""
     if doesnt:
         cols += f'<section class="col"><h2>What doesn\'t</h2><ul>{doesnt}</ul></section>'
+    who = f'<section class="who"><h2>Who it\'s for</h2><p>{e(r["who_for"])}</p></section>' if r.get("who_for") else ""
+    cols_html = f'<div class="cols">{cols}</div>' if cols else ""
+    bottom = f'<section class="bottom"><h2>Bottom line</h2><p>{e(r["bottom_line"])}</p></section>' if r.get("bottom_line") else ""
     cast = f'<p class="facts-line"><span>Cast</span> {e(", ".join(r["cast"]))}</p>' if r["cast"] else ""
     rating_txt = f" · {r['rating']}/10" if r.get("rating") else ""
     desc = f"{r['title']} review: {v['label']}{rating_txt}. {r['quick_take']}"
@@ -147,8 +150,8 @@ def review_page(r):
         "name": f"{r['title']} review",
         "author": {"@type": "Organization", "name": "BoxBiz", "url": SITE},
         "datePublished": r["reviewed"],
-        "reviewBody": r["quick_take"] + " " + r["bottom_line"],
-        "itemReviewed": {"@type": "Movie", "name": r["title"], "inLanguage": r["language"]},
+        "reviewBody": (r["quick_take"] + " " + r.get("bottom_line", "")).strip(),
+        "itemReviewed": {"@type": r.get("type", "Movie"), "name": r["title"], "inLanguage": r["language"]},
     }
     if r.get("rating"):
         schema["reviewRating"] = {"@type": "Rating", "ratingValue": r["rating"], "bestRating": 10, "worstRating": 1}
@@ -166,9 +169,9 @@ def review_page(r):
     {certificate(r, big=True)}
   </div>
   <p class="quick">{e(r['quick_take'])}</p>
-  <section class="who"><h2>Who it's for</h2><p>{e(r['who_for'])}</p></section>
-  <div class="cols">{cols}</div>
-  <section class="bottom"><h2>Bottom line</h2><p>{e(r['bottom_line'])}</p></section>
+  {who}
+  {cols_html}
+  {bottom}
   <p class="watch-short">Watch the 60-second video review on <a href="{INSTAGRAM}">Instagram</a> or <a href="{YOUTUBE}/shorts">YouTube Shorts</a>.</p>
 </article>"""
     return page(f"{r['title']} review: {v['label']}{rating_txt} | BoxBiz", desc, f"/reviews/{r['slug']}/", body, head)

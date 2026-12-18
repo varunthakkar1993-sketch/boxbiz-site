@@ -7,8 +7,12 @@
     "reviewed": "2026-12-18",
     "where": "In theatres",
     "verdict": "watch-once",
-    "rating": null,
-    "cast": ["Timothée Chalamet", "Zendaya", "Robert Pattinson"],
+    "rating": 6.5,
+    "cast": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Robert Pattinson"
+    ],
     "quick_take": "Great performances, but the weakest film of the trilogy. The story is not gripping enough to keep you engaged all the way through.",
     "who_for": "Dune fans who want to finish the story. If you are picking one big film this weekend, Avengers: Doomsday is the better watch.",
     "works": [
@@ -21,7 +25,35 @@
       "As the early reviews suggested, it is the weakest of the three Dune films so far."
     ],
     "bottom_line": "Watch it once on the big screen. My ranking of the trilogy: Part Two first, then Part One, then Part Three.",
-    "watch": {"instagram": true, "youtube": true}
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
+  },
+  {
+    "slug": "panchayat-season-5-review",
+    "title": "Panchayat Season 5",
+    "type": "TVSeries",
+    "language": "Hindi",
+    "released": "2026-12-03",
+    "reviewed": "2026-12-18",
+    "where": "Prime Video",
+    "verdict": "must-watch",
+    "rating": 8.5,
+    "cast": [
+      "Jitendra Kumar",
+      "Neena Gupta",
+      "Raghubir Yadav"
+    ],
+    "quick_take": "Definitely worth watching.",
+    "who_for": "",
+    "works": [],
+    "doesnt": [],
+    "bottom_line": "",
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
   },
   {
     "slug": "avengers-doomsday-review",
@@ -43,7 +75,10 @@
       "It is brutal, as some early reviews warned. Go in prepared for that."
     ],
     "bottom_line": "Ignore what the critics are saying. Watch it with an open mind, think of it as the start of something, and you will love it. I will be watching it again.",
-    "watch": {"instagram": true, "youtube": true}
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
   },
   {
     "slug": "prahaar-review",
@@ -54,7 +89,10 @@
     "where": "Streaming on Netflix",
     "verdict": "must-watch",
     "rating": 8,
-    "cast": ["Rajkummar Rao", "Jaideep Ahlawat"],
+    "cast": [
+      "Rajkummar Rao",
+      "Jaideep Ahlawat"
+    ],
     "quick_take": "A beautifully made courtroom drama that takes you back to the 26/11 Mumbai attacks, told through the case and the lawyer who fought it.",
     "who_for": "Anyone who enjoys courtroom dramas or stories based on real events. Worth a second watch even if you saw it in theatres.",
     "works": [
@@ -64,7 +102,10 @@
     ],
     "doesnt": [],
     "bottom_line": "A nice courtroom drama that I am sure you will enjoy. Watch it on Netflix.",
-    "watch": {"instagram": true, "youtube": true}
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
   },
   {
     "slug": "eetha-review",
@@ -75,7 +116,12 @@
     "where": "In theatres",
     "verdict": "must-watch",
     "rating": 8,
-    "cast": ["Shraddha Kapoor", "Randeep Hooda", "Zeeshan Ayub", "Siddharth Jadhav"],
+    "cast": [
+      "Shraddha Kapoor",
+      "Randeep Hooda",
+      "Zeeshan Ayub",
+      "Siddharth Jadhav"
+    ],
     "quick_take": "A very well-made film. A little lengthy, and some scenes feel stretched, but the performances more than make up for it.",
     "who_for": "Anyone who goes to the movies for strong performances. Best seen in a theatre.",
     "works": [
@@ -87,7 +133,10 @@
       "Some scenes feel stretched, and the film runs a little too long."
     ],
     "bottom_line": "Engaging and definitely worth the watch. Catch it in theatres.",
-    "watch": {"instagram": true, "youtube": true}
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
   },
   {
     "slug": "hail-mary-malayalam-review",
@@ -98,7 +147,10 @@
     "where": "In theatres",
     "verdict": "must-watch",
     "rating": 8,
-    "cast": ["Kunchacko Boban", "Suraj Venjaramoodu"],
+    "cast": [
+      "Kunchacko Boban",
+      "Suraj Venjaramoodu"
+    ],
     "quick_take": "After the Maatrubhumi disappointment, Hail Mary was the cure. A brilliant crime-drama mystery, and better than Salman Khan's last three films combined.",
     "who_for": "Fans of Malayalam cinema and anyone who enjoys a crime-drama mystery.",
     "works": [
@@ -107,6 +159,9 @@
     ],
     "doesnt": [],
     "bottom_line": "Must watch.",
-    "watch": {"instagram": true, "youtube": true}
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
   }
 ]

@@ -9,7 +9,11 @@
   --once:#f2a33a;
   --skip:#f0595c;
   color-scheme:dark;
-  --serif:"Source Serif 4", Georgia, serif;
+  --serif:"DM Sans", system-ui, sans-serif;
+  --watch-ink:#2e8a28;
+  --once-ink:#b3640b;
+  --skip-ink:#c4343a;
+  --ticket:#f3f1ec;
   --poster:"Anton", "Arial Narrow", Impact, sans-serif;
   --measure:68ch;
 }
@@ -40,12 +44,13 @@ h2{font-size:1.5rem;font-weight:700}
 main{padding:0 clamp(1rem,4vw,3rem)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:end;padding:clamp(2.5rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);border-bottom:1px solid var(--line)}
-.hero h1{font-family:var(--poster);font-weight:400;font-size:clamp(4rem,11vw,9.5rem);line-height:1.04;letter-spacing:-.01em}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:end;padding:clamp(2.5rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--poster);font-weight:400;font-size:clamp(3.6rem,8.5vw,7.5rem);line-height:1.04;letter-spacing:-.005em}
+.hero h1 em{font-style:normal;color:var(--marquee)}
 .lede{font-size:1.3rem;line-height:1.5;max-width:34ch;margin:1.5rem 0 0;color:var(--ink-2)}
-.hero-latest{display:flex;flex-direction:column;gap:1rem;text-decoration:none;max-width:30rem;justify-self:end;width:100%}
+.hero-latest{display:flex;flex-direction:column;gap:1rem;max-width:36rem;justify-self:end;width:100%}
 .hero-label{font-size:1rem;color:var(--ink-2)}
-.hero-quote{font-style:italic;font-size:1.15rem;line-height:1.5}
+.hero-quote{font-size:1.1rem;line-height:1.55;color:var(--ink-2);margin:0}
 .hero-read{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hero-latest:hover .hero-read{text-decoration-thickness:2px}
 
@@ -130,3 +135,26 @@ main{padding:0 clamp(1rem,4vw,3rem)}
   body{font-size:1.0625rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* tickets */
+.tk{--v:var(--watch);--vi:var(--watch-ink);--stub:7.5rem;display:grid;grid-template-columns:1fr var(--stub);background:var(--ticket);color:#15131c;border-radius:14px;text-decoration:none;
+-webkit-mask:radial-gradient(circle 13px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+mask:radial-gradient(circle 13px at calc(100% - var(--stub)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - var(--stub)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+transition:transform .15s ease}
+a.tk:hover{transform:translateY(-3px)}
+a.tk:focus-visible{outline:none;box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--marquee)}
+.tk.v-once{--v:var(--once);--vi:var(--once-ink)}.tk.v-skip{--v:var(--skip);--vi:var(--skip-ink)}
+.tk-l{padding:1.3rem 1.4rem 1.4rem;border-right:2px dashed #15131c30;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:0}
+.tk-adm{font-size:.7rem;letter-spacing:.28em;font-weight:700;color:#6b6676;text-transform:uppercase}
+.tk-title{font-family:var(--poster);font-weight:400;font-size:2.1rem;line-height:1.03;margin:.15rem 0 0;overflow-wrap:anywhere}
+.tk-where{font-size:.9rem;color:#5a5566}
+.tk-stamp{margin-top:.55rem;border:3px solid var(--vi);color:var(--vi);border-radius:6px;padding:.2rem .6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;transform:rotate(-4deg)}
+.tk-r{display:grid;place-content:center;text-align:center;gap:.3rem;padding:.5rem}
+.tk-r b{font-family:var(--poster);font-weight:400;font-size:2.6rem;line-height:1}
+.tk-r b.tk-none{font-size:1.3rem;line-height:1.1}
+.tk-r span{font-size:.8rem;color:#5a5566}
+.tk-big{--stub:8.5rem}.tk-big .tk-title{font-size:clamp(2.4rem,4.5vw,3.3rem)}.tk-big .tk-r b{font-size:3.2rem}.tk-big .tk-l{padding:1.6rem 1.7rem 1.7rem}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:1.25rem}
+.review-head .tk{width:24rem}
+@media (max-width:860px){.review-head .tk{width:100%}.tk{--stub:6.5rem}.tk-big{--stub:7rem}}
+@media (prefers-reduced-motion:reduce){a.tk:hover{transform:none}}

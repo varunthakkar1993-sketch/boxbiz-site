@@ -45,7 +45,7 @@ def page(title, desc, path, body, extra_head=""):
 <meta name="twitter:site" content="@boxbiz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <meta name="theme-color" content="#15131c">
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -93,6 +93,37 @@ def certificate(r, big=False):
 </div>"""
 
 
+def ticket(r, big=False, link=True):
+    v = VERDICTS[r["verdict"]]
+    tag = "a" if link else "div"
+    href = f' href="/reviews/{r["slug"]}/"' if link else ""
+    score = (f'<b>{r["rating"]:g}</b><span>out of 10</span>' if r.get("rating")
+             else '<b class="tk-none">No score</b><span>verdict only</span>')
+    title = f'<h3 class="tk-title">{e(r["title"])}</h3>' if link else f'<p class="tk-title">{e(r["title"])}</p>'
+    return f"""<{tag} class="tk {v['cls']}{' tk-big' if big else ''}" data-verdict="{r['verdict']}"{href} aria-label="{e(r['title'])}: {v['label']}{', ' + format(r['rating'], 'g') + ' out of 10' if r.get('rating') else ''}">
+  <div class="tk-l">
+    <span class="tk-adm">Admit one · {e(r['language'])}</span>
+    {title}
+    <span class="tk-where">{e(r['where'])}</span>
+    <span class="tk-stamp">{v['label']}</span>
+  </div>
+  <div class="tk-r">{score}</div>
+</{tag}>"""
+
+
+def tickets(reviews, with_filter=False):
+    filt = ""
+    if with_filter:
+        filt = """<div class="filters" role="group" aria-label="Filter by verdict">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="must-watch" aria-pressed="false">Must watch</button>
+  <button type="button" data-f="watch-once" aria-pressed="false">Watch once</button>
+  <button type="button" data-f="skip" aria-pressed="false">Skip it</button>
+</div>
+<p class="empty" hidden>No verdicts like that yet.</p>"""
+    return filt + '<div class="tickets">' + "\n".join(ticket(r) for r in reviews) + "</div>"
+
+
 def ledger(reviews, with_filter=False):
     rows = []
     for r in reviews:
@@ -124,7 +155,7 @@ document.querySelectorAll('.filters button').forEach(function(b){
   b.addEventListener('click', function(){
     var f=b.dataset.f, shown=0;
     document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
-    document.querySelectorAll('.ledger .row').forEach(function(r){
+    document.querySelectorAll('.tickets .tk').forEach(function(r){
       var ok = f==='all' || r.dataset.verdict===f; r.hidden=!ok; if(ok) shown++;
     });
     document.querySelector('.empty').hidden = shown>0;
@@ -168,7 +199,7 @@ def review_page(r):
       {cast}
       <p class="facts-line"><span>Reviewed</span> <time datetime="{r['reviewed']}">{fmt_date(r['reviewed'])}</time></p>
     </div>
-    {certificate(r, big=True)}
+    {ticket(r, big=True, link=False)}
   </div>
   <p class="quick">{e(r['quick_take'])}</p>
   {who}
@@ -191,19 +222,18 @@ def main():
     lv = VERDICTS[latest["verdict"]]
     home = f"""<section class="hero">
   <div class="hero-text">
-    <h1>Watch it or skip it.</h1>
+    <h1>Your ticket money, <em>sorted.</em></h1>
     <p class="lede">Straight verdicts on new films and series. No spoilers, no fence-sitting.</p>
   </div>
-  <a class="hero-latest" href="/reviews/{latest['slug']}/">
+  <div class="hero-latest">
     <span class="hero-label">Latest verdict, {fmt_date(latest['reviewed'])}</span>
-    {certificate(latest, big=True)}
-    <span class="hero-quote">{e(latest['quick_take'])}</span>
-    <span class="hero-read">Read the {e(latest['title'])} review</span>
-  </a>
+    {ticket(latest, big=True)}
+    <p class="hero-quote">{e(latest['quick_take'])}</p>
+  </div>
 </section>
 <section class="recent">
   <div class="sec-head"><h2>Recent verdicts</h2><a href="/ratings/">See all verdicts</a></div>
-  {ledger(reviews[:8])}
+  {tickets(reviews[1:9])}
 </section>
 <section class="how">
   <h2>How the verdicts work</h2>
@@ -224,7 +254,7 @@ def main():
   <h1>All verdicts</h1>
   <p class="lede">Every film and series reviewed on BoxBiz, newest first. {len(reviews)} verdicts so far: {counts['must-watch']} must watch, {counts['watch-once']} watch once, {counts['skip']} skip it.</p>
 </section>
-<section class="recent">{ledger(reviews, with_filter=True)}</section>
+<section class="recent">{tickets(reviews, with_filter=True)}</section>
 {FILTER_JS}"""
     open(os.path.join(OUT, "ratings", "index.html"), "w").write(page(
         "All verdicts | BoxBiz", "Every BoxBiz movie and series verdict in one place.", "/ratings/", ratings))

@@ -25,7 +25,7 @@ h2{font-size:1.5rem;font-weight:700}
 /* header + footer */
 .site-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,3rem);background:var(--marquee);border-bottom:2px solid var(--ink)}
 .mark,.foot-mark{font-family:var(--poster);font-size:1.75rem;letter-spacing:.02em;text-decoration:none;line-height:1}
-.mark span,.foot-mark span{background:var(--ink);color:var(--marquee);padding:0 .2em;margin-left:.08em}
+.mark img,.foot-mark img{display:block;height:auto}
 .site-head nav{display:flex;gap:clamp(.75rem,3vw,2rem);font-weight:600;font-size:1rem}
 .site-head nav a{text-decoration:none}
 .site-head nav a:hover{text-decoration:underline}

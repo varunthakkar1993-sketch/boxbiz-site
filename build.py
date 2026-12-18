@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 SITE = "https://boxbiz.co"
 INSTAGRAM = "https://www.instagram.com/worldofboxbiz/"
-X_URL = "https://x.com/boxbiz"
+X_URL = "https://x.com/worldofboxbiz"
 YOUTUBE = "https://www.youtube.com/@WorldOfBoxBiz"
 
 VERDICTS = {

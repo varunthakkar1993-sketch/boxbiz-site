@@ -191,7 +191,7 @@ def main():
     home = f"""<section class="hero">
   <div class="hero-text">
     <h1>Watch it or skip it.</h1>
-    <p class="lede">Honest movie and series verdicts from Mumbai. One clear answer, in the time it takes to read this page.</p>
+    <p class="lede">Straight verdicts on new films and series. No spoilers, no fence-sitting.</p>
   </div>
   <a class="hero-latest" href="/reviews/{latest['slug']}/">
     <span class="hero-label">Latest verdict, {fmt_date(latest['reviewed'])}</span>

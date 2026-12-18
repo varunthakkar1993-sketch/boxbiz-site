@@ -39,7 +39,7 @@ main{padding:0 clamp(1rem,4vw,3rem)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:end;padding:clamp(2.5rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);border-bottom:1px solid var(--line)}
-.hero h1{font-family:var(--poster);font-weight:400;font-size:clamp(4rem,11vw,9.5rem);line-height:.92;letter-spacing:-.01em}
+.hero h1{font-family:var(--poster);font-weight:400;font-size:clamp(4rem,11vw,9.5rem);line-height:1.04;letter-spacing:-.01em}
 .lede{font-size:1.3rem;line-height:1.5;max-width:34ch;margin:1.5rem 0 0;color:var(--ink-2)}
 .hero-latest{display:flex;flex-direction:column;gap:1rem;text-decoration:none;max-width:30rem;justify-self:end;width:100%}
 .hero-label{font-size:1rem;color:var(--ink-2)}
@@ -53,12 +53,12 @@ main{padding:0 clamp(1rem,4vw,3rem)}
 .cert-top{display:flex;justify-content:space-between;padding:.35rem .7rem;font-size:.85rem;font-weight:600;border-bottom:0!important}
 .cert-mid{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem .9rem;background:var(--v);color:#fff;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
 .cert-verdict{font-family:var(--poster);font-size:2.2rem;line-height:1;letter-spacing:.01em}
-.cert-score{font-family:var(--poster);font-size:2.6rem;line-height:1;border:2px solid #fff;border-radius:50%;width:4.4rem;height:4.4rem;display:grid;place-items:center;flex:none;transform:rotate(-8deg)}
-.cert-score small{font-size:.9rem;display:block;margin-top:-.4rem}
+.cert-score{font-family:var(--poster);font-size:2.1rem;line-height:1;border:2px solid #fff;border-radius:50%;width:4.8rem;height:4.8rem;display:grid;place-items:center;flex:none;transform:rotate(-8deg)}
+.cert-score{align-content:center;gap:.15rem}.cert-score small{font-size:.8rem;display:block}
 .cert-bot{padding:.45rem .7rem;font-weight:700;border-top:0!important}
 .cert-big{max-width:30rem}
 .cert-big .cert-verdict{font-size:clamp(2.4rem,5vw,3.4rem)}
-.cert-big .cert-score{width:5.4rem;height:5.4rem;font-size:3.1rem}
+.cert-big .cert-score{width:6rem;height:6rem;font-size:2.6rem}
 .v-watch{--v:var(--watch)}
 .v-once{--v:var(--once)}
 .v-skip{--v:var(--skip)}

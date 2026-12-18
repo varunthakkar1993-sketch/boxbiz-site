@@ -47,6 +47,7 @@ def page(title, desc, path, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#15131c">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {extra_head}
@@ -54,7 +55,7 @@ def page(title, desc, path, body, extra_head=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-  <a class="mark" href="/"><img src="/logo.png" alt="BoxBiz" width="69" height="52"></a>
+  <a class="mark" href="/"><img src="/logo-light.png" alt="BoxBiz" width="69" height="52"></a>
   <nav aria-label="Main">
     <a href="/">Latest</a>
     <a href="/ratings/">All verdicts</a>
@@ -65,7 +66,7 @@ def page(title, desc, path, body, extra_head=""):
 {body}
 </main>
 <footer class="site-foot">
-  <p class="foot-mark"><img src="/logo.png" alt="BoxBiz" width="64" height="48"></p>
+  <p class="foot-mark"><img src="/logo-light.png" alt="BoxBiz" width="64" height="48"></p>
   <p>Honest movie and series verdicts, so you know whether to watch it or skip it.</p>
   <p class="follow">
     <a href="{INSTAGRAM}" rel="me">Instagram</a>
@@ -101,7 +102,7 @@ def ledger(reviews, with_filter=False):
   <a href="/reviews/{r['slug']}/">
     <span class="r-date"><time datetime="{r['reviewed']}">{fmt_date(r['reviewed'])}</time></span>
     <span class="r-title">{e(r['title'])}</span>
-    <span class="r-meta">{e(r['language'])}, {e(r['where'][0].lower()+r['where'][1:])}</span>
+    <span class="r-meta">{e(r['language'])}, {e(r['where'][0].lower()+r['where'][1:] if r['where'].split()[0] in ('In','Streaming') else r['where'])}</span>
     <span class="r-verdict"><span class="pill {v['cls']}">{v['label']}</span></span>
     <span class="r-score">{score}</span>
   </a>

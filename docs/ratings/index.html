@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All verdicts | BoxBiz</title>
+<meta name="description" content="Every BoxBiz movie and series verdict in one place.">
+<link rel="canonical" href="https://boxbiz.co/ratings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoxBiz">
+<meta property="og:title" content="All verdicts | BoxBiz">
+<meta property="og:description" content="Every BoxBiz movie and series verdict in one place.">
+<meta property="og:url" content="https://boxbiz.co/ratings/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@boxbiz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="mark" href="/" aria-label="BoxBiz home">BOX<span>BIZ</span></a>
+  <nav aria-label="Main">
+    <a href="/">Latest</a>
+    <a href="/ratings/">All verdicts</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <h1>All verdicts</h1>
+  <p class="lede">Every film and series reviewed on BoxBiz, newest first. 5 verdicts so far: 4 must watch, 1 watch once, 0 skip it.</p>
+</section>
+<section class="recent"><div class="filters" role="group" aria-label="Filter by verdict">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="must-watch" aria-pressed="false">Must watch</button>
+  <button type="button" data-f="watch-once" aria-pressed="false">Watch once</button>
+  <button type="button" data-f="skip" aria-pressed="false">Skip it</button>
+</div>
+<p class="empty" hidden>No verdicts like that yet.</p><ol class="ledger"><li class="row" data-verdict="watch-once">
+  <a href="/reviews/dune-part-three-review/">
+    <span class="r-date"><time datetime="2026-12-18">18 Dec 2026</time></span>
+    <span class="r-title">Dune: Part Three</span>
+    <span class="r-meta">English, in theatres</span>
+    <span class="r-verdict"><span class="pill v-once">Watch once</span></span>
+    <span class="r-score">–</span>
+  </a>
+</li>
+<li class="row" data-verdict="must-watch">
+  <a href="/reviews/avengers-doomsday-review/">
+    <span class="r-date"><time datetime="2026-12-17">17 Dec 2026</time></span>
+    <span class="r-title">Avengers: Doomsday</span>
+    <span class="r-meta">English, in theatres</span>
+    <span class="r-verdict"><span class="pill v-watch">Must watch</span></span>
+    <span class="r-score">–</span>
+  </a>
+</li>
+<li class="row" data-verdict="must-watch">
+  <a href="/reviews/prahaar-review/">
+    <span class="r-date"><time datetime="2026-12-14">14 Dec 2026</time></span>
+    <span class="r-title">Prahaar</span>
+    <span class="r-meta">Hindi, streaming on Netflix</span>
+    <span class="r-verdict"><span class="pill v-watch">Must watch</span></span>
+    <span class="r-score">8/10</span>
+  </a>
+</li>
+<li class="row" data-verdict="must-watch">
+  <a href="/reviews/eetha-review/">
+    <span class="r-date"><time datetime="2026-12-07">7 Dec 2026</time></span>
+    <span class="r-title">Eetha</span>
+    <span class="r-meta">Hindi, in theatres</span>
+    <span class="r-verdict"><span class="pill v-watch">Must watch</span></span>
+    <span class="r-score">8/10</span>
+  </a>
+</li>
+<li class="row" data-verdict="must-watch">
+  <a href="/reviews/hail-mary-malayalam-review/">
+    <span class="r-date"><time datetime="2026-12-06">6 Dec 2026</time></span>
+    <span class="r-title">Hail Mary</span>
+    <span class="r-meta">Malayalam, in theatres</span>
+    <span class="r-verdict"><span class="pill v-watch">Must watch</span></span>
+    <span class="r-score">8/10</span>
+  </a>
+</li></ol></section>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var f=b.dataset.f, shown=0;
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+    document.querySelectorAll('.ledger .row').forEach(function(r){
+      var ok = f==='all' || r.dataset.verdict===f; r.hidden=!ok; if(ok) shown++;
+    });
+    document.querySelector('.empty').hidden = shown>0;
+  });
+});
+</script>
+</main>
+<footer class="site-foot">
+  <p class="foot-mark">BOX<span>BIZ</span></p>
+  <p>Honest movie and series verdicts, so you know whether to watch it or skip it.</p>
+  <p class="follow">
+    <a href="https://www.instagram.com/worldofboxbiz/" rel="me">Instagram</a>
+    <a href="https://www.youtube.com/@WorldOfBoxBiz" rel="me">YouTube</a>
+    <a href="https://x.com/boxbiz" rel="me">X</a>
+  </p>
+  <p class="small">© 2026 BoxBiz. Ratings are personal opinions.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "dune-part-three-review",
+    "title": "Dune: Part Three",
+    "language": "English",
+    "released": "2026-12-18",
+    "reviewed": "2026-12-18",
+    "where": "In theatres",
+    "verdict": "watch-once",
+    "rating": null,
+    "cast": ["Timothée Chalamet", "Zendaya", "Robert Pattinson"],
+    "quick_take": "Great performances, but the weakest film of the trilogy. The story is not gripping enough to keep you engaged all the way through.",
+    "who_for": "Dune fans who want to finish the story. If you are picking one big film this weekend, Avengers: Doomsday is the better watch.",
+    "works": [
+      "The whole cast does a good job.",
+      "Zendaya is fabulous.",
+      "Robert Pattinson is on a generational roll, and Timothée Chalamet does well."
+    ],
+    "doesnt": [
+      "The story is not gripping enough to hold you through the whole runtime.",
+      "As the early reviews suggested, it is the weakest of the three Dune films so far."
+    ],
+    "bottom_line": "Watch it once on the big screen. My ranking of the trilogy: Part Two first, then Part One, then Part Three.",
+    "watch": {"instagram": true, "youtube": true}
+  },
+  {
+    "slug": "avengers-doomsday-review",
+    "title": "Avengers: Doomsday",
+    "language": "English",
+    "released": "2026-12-17",
+    "reviewed": "2026-12-17",
+    "where": "In theatres",
+    "verdict": "must-watch",
+    "rating": null,
+    "cast": [],
+    "quick_take": "Reviewed straight out of the 12:05 AM first-day-first-show. A brutal film, but a very well-made one, and it truly feels like the beginning of something new.",
+    "who_for": "Marvel fans, and anyone willing to go in with an open mind instead of comparing it with the earlier Avengers films.",
+    "works": [
+      "Very well made from start to finish.",
+      "It delivers on the makers' promise of a new beginning."
+    ],
+    "doesnt": [
+      "It is brutal, as some early reviews warned. Go in prepared for that."
+    ],
+    "bottom_line": "Ignore what the critics are saying. Watch it with an open mind, think of it as the start of something, and you will love it. I will be watching it again.",
+    "watch": {"instagram": true, "youtube": true}
+  },
+  {
+    "slug": "prahaar-review",
+    "title": "Prahaar",
+    "language": "Hindi",
+    "released": "2026-10-16",
+    "reviewed": "2026-12-14",
+    "where": "Streaming on Netflix",
+    "verdict": "must-watch",
+    "rating": 8,
+    "cast": ["Rajkummar Rao", "Jaideep Ahlawat"],
+    "quick_take": "A beautifully made courtroom drama that takes you back to the 26/11 Mumbai attacks, told through the case and the lawyer who fought it.",
+    "who_for": "Anyone who enjoys courtroom dramas or stories based on real events. Worth a second watch even if you saw it in theatres.",
+    "works": [
+      "A different perspective on 26/11: the film follows how the case unfolded and how Ujjwal Nikam fought it.",
+      "Rajkummar Rao is fantastic as Ujjwal Nikam.",
+      "Jaideep Ahlawat's cameo is beautiful."
+    ],
+    "doesnt": [],
+    "bottom_line": "A nice courtroom drama that I am sure you will enjoy. Watch it on Netflix.",
+    "watch": {"instagram": true, "youtube": true}
+  },
+  {
+    "slug": "eetha-review",
+    "title": "Eetha",
+    "language": "Hindi",
+    "released": "2026-12-04",
+    "reviewed": "2026-12-07",
+    "where": "In theatres",
+    "verdict": "must-watch",
+    "rating": 8,
+    "cast": ["Shraddha Kapoor", "Randeep Hooda", "Zeeshan Ayub", "Siddharth Jadhav"],
+    "quick_take": "A very well-made film. A little lengthy, and some scenes feel stretched, but the performances more than make up for it.",
+    "who_for": "Anyone who goes to the movies for strong performances. Best seen in a theatre.",
+    "works": [
+      "Shraddha Kapoor is 11 on 10.",
+      "Randeep Hooda plays his part very well.",
+      "Zeeshan Ayub does a fantastic job, and Siddharth Jadhav is a joy to watch."
+    ],
+    "doesnt": [
+      "Some scenes feel stretched, and the film runs a little too long."
+    ],
+    "bottom_line": "Engaging and definitely worth the watch. Catch it in theatres.",
+    "watch": {"instagram": true, "youtube": true}
+  },
+  {
+    "slug": "hail-mary-malayalam-review",
+    "title": "Hail Mary",
+    "language": "Malayalam",
+    "released": "2026-11-26",
+    "reviewed": "2026-12-06",
+    "where": "In theatres",
+    "verdict": "must-watch",
+    "rating": 8,
+    "cast": ["Kunchacko Boban", "Suraj Venjaramoodu"],
+    "quick_take": "After the Maatrubhumi disappointment, Hail Mary was the cure. A brilliant crime-drama mystery, and better than Salman Khan's last three films combined.",
+    "who_for": "Fans of Malayalam cinema and anyone who enjoys a crime-drama mystery.",
+    "works": [
+      "Kunchacko Boban and Suraj Venjaramoodu deliver.",
+      "Brilliant from start to finish."
+    ],
+    "doesnt": [],
+    "bottom_line": "Must watch.",
+    "watch": {"instagram": true, "youtube": true}
+  }
+]

@@ -26,7 +26,7 @@ def fmt_date(s):
     return d.strftime("%-d %b %Y")
 
 
-def page(title, desc, path, body, extra_head=""):
+def page(title, desc, path, body, extra_head="", image="/og/home.png"):
     url = SITE + path
     return f"""<!doctype html>
 <html lang="en">
@@ -41,8 +41,12 @@ def page(title, desc, path, body, extra_head=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:site" content="@boxbiz">
+<meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{image}">
+<meta name="twitter:site" content="@worldofboxbiz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -207,7 +211,8 @@ def review_page(r):
   {bottom}
   <p class="watch-short">Watch the 60-second video review on <a href="{INSTAGRAM}">Instagram</a> or <a href="{YOUTUBE}/shorts">YouTube Shorts</a>.</p>
 </article>"""
-    return page(f"{r['title']} review: {v['label']}{rating_txt} | BoxBiz", desc, f"/reviews/{r['slug']}/", body, head)
+    return page(f"{r['title']} review: {v['label']}{rating_txt} | BoxBiz", desc, f"/reviews/{r['slug']}/", body, head,
+                f"/og/{r['slug']}.png" if os.path.exists(os.path.join(ROOT, "static", "og", r["slug"] + ".png")) else "/og/home.png")
 
 
 def main():

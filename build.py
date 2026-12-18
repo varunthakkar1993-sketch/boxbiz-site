@@ -227,8 +227,8 @@ def main():
     os.makedirs(os.path.join(OUT, "about"))
     about = f"""<section class="page-head about">
   <h1>About BoxBiz</h1>
-  <p class="lede">BoxBiz is a movie and series review channel run by Varun Thakkar from Mumbai.</p>
-  <p>It started years ago as film reviews on Facebook that friends relied on before picking a film. BoxBiz keeps the same promise: watch the film, then give you one honest verdict, with no fence-sitting.</p>
+  <p class="lede">BoxBiz is a movie and series review channel based in Mumbai.</p>
+  <p>It started years ago as film reviews on Facebook that people relied on before picking a film. BoxBiz keeps the same promise: watch the film, then give you one honest verdict, with no fence-sitting.</p>
   <p>Every genre and every language is fair game, from Hollywood tentpoles and Hindi releases to Malayalam thrillers and OTT series. The verdict always comes first: must watch, watch once or skip it.</p>
   <p>New reviews go up on <a href="{INSTAGRAM}">Instagram</a>, <a href="{YOUTUBE}">YouTube</a> and <a href="{X_URL}">X</a>, often on release day.</p>
 </section>"""

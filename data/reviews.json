@@ -1,5 +1,35 @@
 [
   {
+    "slug": "aaram-review",
+    "title": "Aaram",
+    "language": "Malayalam",
+    "released": "2026-12-11",
+    "reviewed": "2026-12-20",
+    "where": "SonyLIV",
+    "verdict": "watch-once",
+    "rating": 7,
+    "cast": [
+      "Saiju Kurup",
+      "Siddique",
+      "Anju Kurian"
+    ],
+    "quick_take": "A well-presented Malayalam crime thriller with a strong cast. The ending gets way too complicated, but it is worth a try.",
+    "who_for": "Fans of Malayalam crime thrillers looking for a decent weekend watch.",
+    "works": [
+      "The plot is presented very well.",
+      "The whole cast does a great job.",
+      "It is another solid entry from the Malayalam industry, which keeps delivering good crime thrillers."
+    ],
+    "doesnt": [
+      "The ending makes things way too complicated and could have been better."
+    ],
+    "bottom_line": "A decent crime thriller let down a little by its ending. Give it a try.",
+    "watch": {
+      "instagram": true,
+      "youtube": true
+    }
+  },
+  {
     "slug": "dune-part-three-review",
     "title": "Dune: Part Three",
     "language": "English",

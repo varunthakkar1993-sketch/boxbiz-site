@@ -14,6 +14,7 @@ YOUTUBE = "https://www.youtube.com/@WorldOfBoxBiz"
 
 VERDICTS = {
     "must-watch": {"label": "Must watch", "short": "Watch", "cls": "v-watch"},
+    "worth-a-watch": {"label": "Worth a watch", "short": "Worth", "cls": "v-watch"},
     "watch-once": {"label": "Watch once", "short": "Once", "cls": "v-once"},
     "skip": {"label": "Skip it", "short": "Skip", "cls": "v-skip"},
 }

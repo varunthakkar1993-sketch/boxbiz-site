@@ -168,7 +168,7 @@ document.querySelectorAll('.filters button').forEach(function(b){
 </script>"""
 
 
-def review_page(r):
+def review_page(r, all_reviews=None):
     v = VERDICTS[r["verdict"]]
     works = "".join(f"<li>{e(x)}</li>" for x in r["works"])
     doesnt = "".join(f"<li>{e(x)}</li>" for x in r["doesnt"])
@@ -181,23 +181,38 @@ def review_page(r):
     cast = f'<p class="facts-line"><span>Cast</span> {e(", ".join(r["cast"]))}</p>' if r["cast"] else ""
     rating_txt = f" · {r['rating']}/10" if r.get("rating") else ""
     desc = f"{r['title']} review: {v['label']}{rating_txt}. {r['quick_take']}"
+    if len(desc) > 155:
+        desc = desc[:152].rsplit(" ", 1)[0].rstrip(",.;") + "…"
     schema = {
         "@context": "https://schema.org",
         "@type": "Review",
         "name": f"{r['title']} review",
         "author": {"@type": "Organization", "name": "BoxBiz", "url": SITE},
         "datePublished": r["reviewed"],
-        "reviewBody": (r["quick_take"] + " " + r.get("bottom_line", "")).strip(),
+        "dateModified": r.get("updated", r["reviewed"]),
+        "reviewBody": (r["quick_take"] + " " + r.get("transcript", "") + " " + r.get("bottom_line", "")).strip(),
         "itemReviewed": {"@type": r.get("type", "Movie"), "name": r["title"], "inLanguage": r["language"]},
     }
     if r.get("rating"):
         schema["reviewRating"] = {"@type": "Rating", "ratingValue": r["rating"], "bestRating": 10, "worstRating": 1}
     head = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+    ig_url = r.get("instagram_url") or INSTAGRAM
+    yt_url = r.get("youtube_url") or (YOUTUBE + "/shorts")
+    transcript_html = ""
+    if r.get("transcript"):
+        paras = "".join(f"<p>{e(p)}</p>" for p in r["transcript"].split("\n\n") if p.strip())
+        transcript_html = f'<section class="transcript"><h2>The 60-second verdict, in full</h2>{paras}</section>'
+    related_html = ""
+    if all_reviews:
+        rel = [x for x in all_reviews if x["slug"] != r["slug"]][:3]
+        if rel:
+            items = "".join(f'<li><a href="/reviews/{x["slug"]}/">{e(x["title"])} review</a>: {VERDICTS[x["verdict"]]["label"].lower()}{" · " + format(x["rating"], "g") + "/10" if x.get("rating") else ""}</li>' for x in rel)
+            related_html = f'<section class="related"><h2>More verdicts</h2><ul>{items}</ul></section>'
     body = f"""<article class="review">
   <div class="review-head">
     <div class="review-title">
       <p class="crumb"><a href="/ratings/">All verdicts</a></p>
-      <h1>{e(r['title'])}</h1>
+      <h1>{e(r['title'])} review: {v['label'].lower()}{rating_txt}</h1>
       <p class="facts-line"><span>Language</span> {e(r['language'])}</p>
       <p class="facts-line"><span>Where</span> {e(r['where'])} (at the time of review)</p>
       {cast}
@@ -209,7 +224,9 @@ def review_page(r):
   {who}
   {cols_html}
   {bottom}
-  <p class="watch-short">Watch the 60-second video review on <a href="{INSTAGRAM}">Instagram</a> or <a href="{YOUTUBE}/shorts">YouTube Shorts</a>.</p>
+  {transcript_html}
+  <p class="watch-short">Watch the 60-second video review on <a href="{ig_url}">Instagram</a> or <a href="{yt_url}">YouTube Shorts</a>.</p>
+  {related_html}
 </article>"""
     return page(f"{r['title']} review: {v['label']}{rating_txt} | BoxBiz", desc, f"/reviews/{r['slug']}/", body, head,
                 f"/og/{r['slug']}.png" if os.path.exists(os.path.join(ROOT, "static", "og", r["slug"] + ".png")) else "/og/home.png")
@@ -278,11 +295,13 @@ def main():
     for r in reviews:
         d = os.path.join(OUT, "reviews", r["slug"])
         os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w").write(review_page(r))
+        open(os.path.join(d, "index.html"), "w").write(review_page(r, reviews))
 
-    urls = ["/", "/ratings/", "/about/"] + [f"/reviews/{r['slug']}/" for r in reviews]
+    today = datetime.date.today().isoformat()
+    entries = [("/", latest.get("updated", latest["reviewed"])), ("/ratings/", latest.get("updated", latest["reviewed"])), ("/about/", today)]
+    entries += [(f"/reviews/{r['slug']}/", r.get("updated", r["reviewed"])) for r in reviews]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    sm += "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in entries) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(OUT, "CNAME"), "w").write("boxbiz.co\n")
